@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice: -ED vs -ING Adjectives (A2 Grammar)</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 35%, #eff6ff 70%, #f0fdfa 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    /* Ambient pastel background blobs */
+    .blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatBlob 16s ease-in-out infinite alternate;
+    }
+    .blob-1 {
+      width: 380px;
+      height: 380px;
+      background: linear-gradient(135deg, #c084fc, #818cf8);
+      top: -90px;
+      left: -80px;
+    }
+    .blob-2 {
+      width: 420px;
+      height: 420px;
+      background: linear-gradient(135deg, #f472b6, #fb923c);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 320px;
+      height: 320px;
+      background: linear-gradient(135deg, #34d399, #38bdf8);
+      top: 45%;
+      left: 55%;
+      animation-delay: -10s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, -22px) scale(1.05); }
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px -15px rgba(79, 70, 229, 0.1), 0 4px 20px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-gradient:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -6px rgba(124, 58, 237, 0.42);
+    }
+    .btn-gradient:active {
+      transform: translateY(0);
+    }
+
+    /* Translation toggle */
+    .uk-text {
+      display: none;
+      color: #6366f1;
+      font-weight: 500;
+      margin-top: 0.3rem;
+      padding-left: 0.6rem;
+      border-left: 2px solid #a5b4fc;
+      font-size: 0.88em;
+      line-height: 1.4;
+    }
+    body.show-translations .uk-text {
+      display: block;
+    }
+
+    /* Smooth reveal for hints */
+    .hint-box {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom input styling */
+    .gap-input {
+      border-bottom: 2px solid #94a3b8;
+      background: rgba(248, 250, 252, 0.9);
+      transition: all 0.2s ease;
+    }
+    .gap-input:focus {
+      outline: none;
+      border-bottom-color: #6366f1;
+      background: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(99, 102, 241, 0.25);
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 relative selection:bg-indigo-100 selection:text-indigo-900">
+  <!-- Decorative background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Top Header -->
+  <header class="relative z-10 w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl btn-gradient flex items-center justify-center text-white font-extrabold shadow-sm text-sm">
+        A2
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 block">Interactive Grammar Practice</span>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-tight">-ED vs -ING Adjectives (50 Sentences)</h1>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+      <!-- Total Score Badge -->
+      <div class="px-3.5 py-2 rounded-xl bg-white/90 border border-indigo-100 shadow-sm text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
+        <span class="text-indigo-600">★ Total Score:</span>
+        <span id="totalScoreDisplay" class="text-slate-900">0</span>
+        <span class="text-slate-400">/ 50</span>
+      </div>
+
+      <!-- Sound Toggle -->
+      <button
+        id="soundBtn"
+        onclick="toggleSound()"
+        class="p-2 rounded-xl bg-white/90 hover:bg-white border border-slate-200/80 shadow-sm text-slate-700 transition active:scale-95 cursor-pointer"
+        title="Toggle sound effects"
+        aria-label="Toggle sound effects"
+      >
+        <svg id="soundOnIcon" class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <svg id="soundOffIcon" class="w-5 h-5 text-slate-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+      </button>
+
+      <!-- Translate Instructions / Hints (UA) Toggle -->
+      <button
+        id="translateBtn"
+        onclick="toggleTranslations()"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white border border-indigo-200/80 shadow-sm text-xs sm:text-sm font-semibold text-indigo-700 transition-all active:scale-95 cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        </svg>
+        <span id="translateBtnLabel">Translate Hints (UA)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Exercise Tabs Switcher -->
+  <nav class="relative z-10 w-full max-w-5xl mx-auto mb-5">
+    <div id="exerciseTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </nav>
+
+  <!-- Main Practice Card -->
+  <main class="relative z-10 w-full max-w-5xl mx-auto">
+    <div class="glass-card rounded-3xl p-5 sm:p-8">
+      <!-- Exercise Header -->
+      <div class="border-b border-slate-200/70 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="exBadge" class="px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+              Exercise 1 of 5
+            </span>
+            <span id="exTypeTag" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold">
+              Choose the Option
+            </span>
+          </div>
+          <h2 id="exTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Everyday Feelings & Things
+          </h2>
+          <p id="exInstruction" class="text-sm text-slate-600 mt-1">
+            Click the correct adjective (-ed or -ing) in each sentence.
+          </p>
+          <p id="exInstructionUk" class="uk-text text-xs">
+            Натисніть правильний прикметник (-ed або -ing) у кожному реченні.
+          </p>
+        </div>
+
+        <!-- Quick Reminder Pill -->
+        <div class="p-3 rounded-2xl bg-gradient-to-r from-indigo-50/90 to-pink-50/90 border border-indigo-100/80 text-xs text-slate-700 shrink-0">
+          <div class="font-bold text-indigo-700">Quick Rule:</div>
+          <div><span class="font-bold text-indigo-600">-ED</span> = how someone feels</div>
+          <div><span class="font-bold text-pink-600">-ING</span> = what causes the feeling</div>
+        </div>
+      </div>
+
+      <!-- Sentences List Container -->
+      <div id="sentencesContainer" class="space-y-4">
+        <!-- 10 sentences rendered dynamically -->
+      </div>
+
+      <!-- Bottom Exercise Footer: Check & Reset -->
+      <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button
+            onclick="checkCurrentExercise()"
+            class="w-full sm:w-auto px-7 py-3 rounded-2xl btn-gradient text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Check Exercise</span>
+          </button>
+
+          <button
+            onclick="resetCurrentExercise()"
+            class="px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-sm shadow-sm transition cursor-pointer"
+            title="Clear answers in this exercise"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Exercise Score Result Box -->
+        <div id="exerciseResultBox" class="hidden w-full sm:w-auto px-5 py-3 rounded-2xl border font-bold text-sm sm:text-base flex items-center justify-between sm:justify-center gap-3">
+          <span id="exerciseScoreText">Score: 0 / 10</span>
+          <button
+            id="nextExShortcut"
+            onclick="goToNextExercise()"
+            class="hidden px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition cursor-pointer"
+          >
+            Next Exercise →
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ==================== WEB AUDIO API SOUND EFFECTS ====================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration, type = 'sine', volume = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function playClickSound() {
+      playTone(520, 0.08, 'sine', 0.05);
+    }
+
+    function playSuccessSound() {
+      playTone(587.33, 0.14, 'sine', 0.08);
+      setTimeout(() => playTone(880, 0.22, 'sine', 0.08), 90);
+    }
+
+    function playHintSound() {
+      playTone(440, 0.1, 'triangle', 0.05);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) playClickSound();
+    }
+
+    // ==================== 5 EXERCISES DATA (50 A2 SENTENCES, NO "COMPLICATED") ====================
+    const exercisesData = [
+      {
+        id: 1,
+        title: "Everyday Feelings & Things",
+        type: "choice",
+        typeLabel: "Click the Right Word",
+        instruction: "Choose the correct adjective (-ed or -ing) in each sentence.",
+        instructionUk: "Оберіть правильний прикметник (-ed або -ing) у кожному реченні.",
+        items: [
+          {
+            before: "This film is really",
+            after: ". Let's watch something else!",
+            options: ["bored", "boring"],
+            answer: "boring",
+            hintEn: "The film is a thing that makes you want to sleep. It causes the feeling.",
+            hintUk: "Фільм — це річ, від якої хочеться спати. Він викликає це почуття."
+          },
+          {
+            before: "I worked for ten hours today, so I feel very",
+            after: ".",
+            options: ["tired", "tiring"],
+            answer: "tired",
+            hintEn: "This describes how I feel inside my body after work.",
+            hintUk: "Це описує те, як я почуваюся після роботи."
+          },
+          {
+            before: "We are going to Paris tomorrow! The children are so",
+            after: ".",
+            options: ["excited", "exciting"],
+            answer: "excited",
+            hintEn: "The children feel happy and full of energy about the trip.",
+            hintUk: "Діти відчувають радість і хвилювання перед поїздкою."
+          },
+          {
+            before: "Are you",
+            after: "in learning Spanish?",
+            options: ["interested", "interesting"],
+            answer: "interested",
+            hintEn: "We are asking about your personal feeling towards Spanish.",
+            hintUk: "Ми запитуємо про твоє особисте відчуття та інтерес до іспанської."
+          },
+          {
+            before: "My grandmother told us a very",
+            after: "story about her childhood.",
+            options: ["interested", "interesting"],
+            answer: "interesting",
+            hintEn: "The story is a thing that catches your attention.",
+            hintUk: "Історія — це те, що привертає вашу увагу."
+          },
+          {
+            before: "Walking up that steep hill was really",
+            after: ".",
+            options: ["tired", "tiring"],
+            answer: "tiring",
+            hintEn: "The walk took away our energy. It was the cause.",
+            hintUk: "Прогулянка забрала нашу енергію. Вона була причиною втоми."
+          },
+          {
+            before: "Tom had nothing to do all afternoon, so he felt",
+            after: ".",
+            options: ["bored", "boring"],
+            answer: "bored",
+            hintEn: "This is Tom's emotion when he has nothing to do.",
+            hintUk: "Це емоція Тома, коли йому нічим зайнятися."
+          },
+          {
+            before: "The football match last night was super",
+            after: "!",
+            options: ["excited", "exciting"],
+            answer: "exciting",
+            hintEn: "The match made all the fans feel happy and thrilled.",
+            hintUk: "Матч змусив усіх уболівальників радіти й хвилюватися."
+          },
+          {
+            before: "I was",
+            after: "when I saw snow in April.",
+            options: ["surprised", "surprising"],
+            answer: "surprised",
+            hintEn: "This describes my reaction when I saw the snow.",
+            hintUk: "Це описує мою реакцію, коли я побачив сніг."
+          },
+          {
+            before: "It is",
+            after: "how fast small children learn new words.",
+            options: ["amazed", "amazing"],
+            answer: "amazing",
+            hintEn: "This fact makes people feel wonder and admiration.",
+            hintUk: "Цей факт викликає у людей захоплення та подив."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Build the Adjective from the Verb",
+        type: "input",
+        typeLabel: "Type -ED or -ING",
+        instruction: "Complete each sentence by typing the -ed or -ing form of the verb in brackets.",
+        instructionUk: "Доповніть речення, вписавши форму на -ed або -ing від дієслова в дужках.",
+        items: [
+          {
+            before: "A hot bath after a long day is very",
+            verb: "relax",
+            after: ".",
+            answer: "relaxing",
+            hintEn: "A hot bath gives you calm feelings. Add -ing (drop the 'e').",
+            hintUk: "Гаряча ванна дарує спокій. Додайте -ing (приберіть 'e')."
+          },
+          {
+            before: "Look at the cat sleeping on the sofa—it looks completely",
+            verb: "relax",
+            after: ".",
+            answer: "relaxed",
+            hintEn: "The cat feels calm and peaceful.",
+            hintUk: "Кіт почувається спокійним і розслабленим."
+          },
+          {
+            before: "The map of the subway was",
+            verb: "confuse",
+            after: ", so we got lost.",
+            answer: "confusing",
+            hintEn: "The map made us feel lost. Add -ing (drop the 'e').",
+            hintUk: "Карта змусила нас загубитися. Додайте -ing (приберіть 'e')."
+          },
+          {
+            before: "I am",
+            verb: "confuse",
+            after: ". Can you explain this grammar rule again?",
+            answer: "confused",
+            hintEn: "I do not understand right now—that is my feeling.",
+            hintUk: "Я зараз не розумію — це моє відчуття."
+          },
+          {
+            before: "My little sister is",
+            verb: "frighten",
+            after: "of big dogs.",
+            answer: "frightened",
+            hintEn: "She feels fear when she sees big dogs.",
+            hintUk: "Вона відчуває страх, коли бачить великих собак."
+          },
+          {
+            before: "We watched a",
+            verb: "frighten",
+            after: "horror film last night.",
+            answer: "frightening",
+            hintEn: "The film made us feel scared.",
+            hintUk: "Фільм змусив нас боятися."
+          },
+          {
+            before: "Mom is",
+            verb: "worry",
+            after: "because my brother hasn't called yet.",
+            answer: "worried",
+            hintEn: "Mom feels anxious. Remember: 'y' changes to 'i' before -ed!",
+            hintUk: "Мама хвилюється. Пам'ятайте: 'y' змінюється на 'i' перед -ed!"
+          },
+          {
+            before: "The news about the storm is very",
+            verb: "worry",
+            after: ".",
+            answer: "worrying",
+            hintEn: "The news makes people feel anxious. Keep the 'y' before -ing.",
+            hintUk: "Новина змушує людей хвилюватися. Збережіть 'y' перед -ing."
+          },
+          {
+            before: "My neighbor's loud music is really",
+            verb: "annoy",
+            after: ".",
+            answer: "annoying",
+            hintEn: "The music makes me feel angry and irritated.",
+            hintUk: "Музика змушує мене нервувати та дратуватися."
+          },
+          {
+            before: "Dad was",
+            verb: "annoy",
+            after: "because he missed the morning train.",
+            answer: "annoyed",
+            hintEn: "Dad felt irritated about missing the train.",
+            hintUk: "Тато був роздратований через те, що запізнився на потяг."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Real-Life Situations",
+        type: "choice",
+        typeLabel: "Click the Right Word",
+        instruction: "Read the situation and choose the adjective that fits the meaning.",
+        instructionUk: "Прочитайте ситуацію та оберіть прикметник, який підходить за змістом.",
+        items: [
+          {
+            before: "Our holiday was cancelled because of bad weather. We were so",
+            after: ".",
+            options: ["disappointed", "disappointing"],
+            answer: "disappointed",
+            hintEn: "We felt sad because our plans did not happen.",
+            hintUk: "Нам було сумно, бо наші плани зірвалися."
+          },
+          {
+            before: "The restaurant food was cold and expensive. It was a",
+            after: "evening.",
+            options: ["disappointed", "disappointing"],
+            answer: "disappointing",
+            hintEn: "The evening did not meet our expectations.",
+            hintUk: "Вечір не виправдав наших очікувань."
+          },
+          {
+            before: "I fell down in front of the whole class! My face turned red—I was so",
+            after: ".",
+            options: ["embarrassed", "embarrassing"],
+            answer: "embarrassed",
+            hintEn: "This describes my shy, uncomfortable feeling.",
+            hintUk: "Це описує моє почуття сорому та ніяковості."
+          },
+          {
+            before: "Forgetting your best friend's name is a very",
+            after: "moment.",
+            options: ["embarrassed", "embarrassing"],
+            answer: "embarrassing",
+            hintEn: "The moment causes shyness and awkwardness.",
+            hintUk: "Цей момент викликає сором і незручність."
+          },
+          {
+            before: "Everyone in the town was",
+            after: "to hear about the sudden fire.",
+            options: ["shocked", "shocking"],
+            answer: "shocked",
+            hintEn: "The people felt sudden surprise and upset.",
+            hintUk: "Люди відчули раптовий подив і потрясіння."
+          },
+          {
+            before: "The price of plane tickets this summer is",
+            after: "!",
+            options: ["shocked", "shocking"],
+            answer: "shocking",
+            hintEn: "The high price causes surprise in buyers.",
+            hintUk: "Висока ціна шокує покупців."
+          },
+          {
+            before: "She is a",
+            after: "teacher—her lessons are always fun and creative.",
+            options: ["fascinated", "fascinating"],
+            answer: "fascinating",
+            hintEn: "Remember: people can be -ing when they inspire interest in others!",
+            hintUk: "Пам'ятайте: люди теж можуть бути -ing, коли викликають інтерес в інших!"
+          },
+          {
+            before: "The tourists were",
+            after: "by the ancient castle on the hill.",
+            options: ["fascinated", "fascinating"],
+            answer: "fascinated",
+            hintEn: "The tourists felt deeply interested while looking at the castle.",
+            hintUk: "Туристи були захоплені, дивлячись на старовинний замок."
+          },
+          {
+            before: "After painting the whole bedroom, I felt very",
+            after: "with my work.",
+            options: ["satisfied", "satisfying"],
+            answer: "satisfied",
+            hintEn: "I felt happy with the result of my work.",
+            hintUk: "Я був задоволений результатом своєї роботи."
+          },
+          {
+            before: "Cooking a delicious dinner for your family is a",
+            after: "activity.",
+            options: ["satisfied", "satisfying"],
+            answer: "satisfying",
+            hintEn: "The activity brings a nice feeling of achievement.",
+            hintUk: "Це заняття приносить приємне відчуття задоволення."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Mini-Dialogues at Work & Home",
+        type: "choice",
+        typeLabel: "Complete the Dialogue",
+        instruction: "Choose the natural word in each short conversation.",
+        instructionUk: "Оберіть природне слово в кожному короткому діалозі.",
+        items: [
+          {
+            before: "— How was your flight?  — Terrible! Eight hours on a plane is so",
+            after: ".",
+            options: ["tired", "tiring"],
+            answer: "tiring",
+            hintEn: "The flight is the event that made you lose energy.",
+            hintUk: "Переліт — це подія, яка забрала у вас сили."
+          },
+          {
+            before: "— Why is Jack smiling?  — He got a",
+            after: "birthday present from his parents.",
+            options: ["surprised", "surprising"],
+            answer: "surprising",
+            hintEn: "The present was unexpected and caused a happy surprise.",
+            hintUk: "Подарунок був несподіваним і викликав приємний подив."
+          },
+          {
+            before: "— Do you like your new job?  — Yes! Every day is different and",
+            after: ".",
+            options: ["excited", "exciting"],
+            answer: "exciting",
+            hintEn: "The job brings energy and enthusiasm.",
+            hintUk: "Робота приносить енергію та ентузіазм."
+          },
+          {
+            before: "— Why did you leave the lecture early?  — Honestly, I was",
+            after: "to death.",
+            options: ["bored", "boring"],
+            answer: "bored",
+            hintEn: "'I' describes the listener's own feeling.",
+            hintUk: "«Я» описує власне відчуття слухача."
+          },
+          {
+            before: "— Look at Anna! She looks",
+            after: ".  — Yes, she doesn't understand the street signs.",
+            options: ["confused", "confusing"],
+            answer: "confused",
+            hintEn: "Anna feels unsure and lost.",
+            hintUk: "Анна почувається розгубленою."
+          },
+          {
+            before: "— Did you enjoy the concert?  — Yes, the singer's voice was",
+            after: "!",
+            options: ["amazed", "amazing"],
+            answer: "amazing",
+            hintEn: "A voice is a thing/quality that impresses the audience.",
+            hintUk: "Голос — це якість, яка вражає слухачів."
+          },
+          {
+            before: "— You look pale. Are you okay?  — That loud thunder really",
+            after: "me—I feel so",
+            options: ["frightened", "frightening"],
+            answer: "frightened",
+            hintEn: "After 'I feel', we describe an internal emotion (-ed).",
+            hintUk: "Після «I feel» ми описуємо внутрішню емоцію (-ed)."
+          },
+          {
+            before: "— Is your exam tomorrow?  — Yes, and I'm a bit",
+            after: "about it.",
+            options: ["worried", "worrying"],
+            answer: "worried",
+            hintEn: "The speaker feels nervous before the exam.",
+            hintUk: "Мовець нервує перед іспитом."
+          },
+          {
+            before: "— Why are you closing the window?  — The traffic noise outside is too",
+            after: ".",
+            options: ["annoyed", "annoying"],
+            answer: "annoying",
+            hintEn: "The noise is the thing bothering the person.",
+            hintUk: "Шум — це те, що заважає людині."
+          },
+          {
+            before: "— How was your weekend at the spa?  — Wonderful! I feel completely",
+            after: "now.",
+            options: ["relaxed", "relaxing"],
+            answer: "relaxed",
+            hintEn: "The speaker feels calm and rested after the spa.",
+            hintUk: "Мовець почувається спокійним і відпочилим після спа."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Final A2 Mixed Review",
+        type: "input",
+        typeLabel: "Type -ED or -ING",
+        instruction: "Type the correct -ed or -ing adjective using the verb in brackets.",
+        instructionUk: "Впишіть правильний прикметник на -ed або -ing, використовуючи дієслово в дужках.",
+        items: [
+          {
+            before: "I love reading travel blogs because they are so",
+            verb: "interest",
+            after: ".",
+            answer: "interesting",
+            hintEn: "Travel blogs are things that catch your curiosity.",
+            hintUk: "Тревел-блоги — це речі, які викликають цікавість."
+          },
+          {
+            before: "Sarah was",
+            verb: "surprise",
+            after: "to find twenty people at her surprise party.",
+            answer: "surprised",
+            hintEn: "Sarah experienced the surprise. Add -d to 'surprise'.",
+            hintUk: "Сара відчула подив. Додайте -d до слова 'surprise'."
+          },
+          {
+            before: "Rainy Monday mornings can be a little",
+            verb: "depress",
+            after: ".",
+            answer: "depressing",
+            hintEn: "Rainy mornings can make people feel sad.",
+            hintUk: "Дощові ранки можуть навіювати сум."
+          },
+          {
+            before: "The dog was",
+            verb: "excite",
+            after: "when its owner came home from work.",
+            answer: "excited",
+            hintEn: "Animals have feelings too! The dog felt happy.",
+            hintUk: "Тварини теж мають почуття! Собака радів."
+          },
+          {
+            before: "This puzzle has 1,000 pieces, so it is quite",
+            verb: "challenge",
+            after: ".",
+            answer: "challenging",
+            hintEn: "The puzzle tests your brain. Drop 'e' and add -ing.",
+            hintUk: "Пазл перевіряє ваш мозок. Приберіть 'e' і додайте -ing."
+          },
+          {
+            before: "We were",
+            verb: "amaze",
+            after: "by the view from the top of the mountain.",
+            answer: "amazed",
+            hintEn: "We felt great wonder looking at the view.",
+            hintUk: "Ми були вражені краєвидом з вершини гори."
+          },
+          {
+            before: "He gave a very",
+            verb: "bore",
+            after: "speech, and half the room fell asleep.",
+            answer: "boring",
+            hintEn: "The speech put people to sleep. Drop 'e' and add -ing.",
+            hintUk: "Промова приспала людей. Приберіть 'e' і додайте -ing."
+          },
+          {
+            before: "The hotel manager apologized to the",
+            verb: "disappoint",
+            after: "guests.",
+            answer: "disappointed",
+            hintEn: "The guests felt unhappy with the service.",
+            hintUk: "Гості були розчаровані сервісом."
+          },
+          {
+            before: "Spiders are",
+            verb: "frighten",
+            after: "to many people, even small ones.",
+            answer: "frightening",
+            hintEn: "Spiders cause fear in many people.",
+            hintUk: "Павуки викликають страх у багатьох людей."
+          },
+          {
+            before: "After running a marathon, every runner was completely",
+            verb: "exhaust",
+            after: ".",
+            answer: "exhausted",
+            hintEn: "The runners felt extremely tired.",
+            hintUk: "Бігуни почувалися повністю виснаженими."
+          }
+        ]
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let currentExIndex = 0; // 0 to 4
+    let translationsVisible = false;
+
+    // Store user answers: userAnswers[exIndex][itemIndex] = string
+    const userAnswers = exercisesData.map((ex) => ex.items.map(() => ""));
+    // Store checked status: checkedStatus[exIndex][itemIndex] = null | true | false
+    const checkedStatus = exercisesData.map((ex) => ex.items.map(() => null));
+    // Store hint visibility: hintOpen[exIndex][itemIndex] = boolean
+    const hintOpen = exercisesData.map((ex) => ex.items.map(() => false));
+
+    // ==================== RENDER TABS ====================
+    function renderTabs() {
+      const tabsContainer = document.getElementById('exerciseTabs');
+      tabsContainer.innerHTML = '';
+
+      exercisesData.forEach((ex, idx) => {
+        const isActive = idx === currentExIndex;
+        const correctCount = checkedStatus[idx].filter((s) => s === true).length;
+        const isChecked = checkedStatus[idx].some((s) => s !== null);
+
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          playClickSound();
+          currentExIndex = idx;
+          renderTabs();
+          renderCurrentExercise();
+        };
+
+        btn.className = `px-3 py-2.5 rounded-2xl text-left transition-all cursor-pointer border flex flex-col justify-between ${
+          isActive
+            ? 'btn-gradient text-white border-transparent shadow-md'
+            : 'bg-white/80 hover:bg-white text-slate-700 border-white/90 shadow-sm'
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-extrabold uppercase tracking-wide ${isActive ? 'text-white/90' : 'text-indigo-600'}">
+              Exercise ${ex.id}
+            </span>
+            ${
+              isChecked
+                ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                    isActive ? 'bg-white/25 text-white' : 'bg-emerald-100 text-emerald-700'
+                  }">${correctCount}/10</span>`
+                : ''
+            }
+          </div>
+          <div class="text-xs sm:text-sm font-bold truncate mt-0.5 ${isActive ? 'text-white' : 'text-slate-800'}">
+            ${ex.title}
+          </div>
+        `;
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    // ==================== RENDER CURRENT EXERCISE ====================
+    function renderCurrentExercise() {
+      const ex = exercisesData[currentExIndex];
+
+      // Update Header
+      document.getElementById('exBadge').textContent = `Exercise ${ex.id} of ${exercisesData.length}`;
+      document.getElementById('exTypeTag').textContent = ex.typeLabel;
+      document.getElementById('exTitle').textContent = ex.title;
+      document.getElementById('exInstruction').textContent = ex.instruction;
+      document.getElementById('exInstructionUk').textContent = ex.instructionUk;
+
+      const container = document.getElementById('sentencesContainer');
+      container.innerHTML = '';
+
+      ex.items.forEach((item, idx) => {
+        const userVal = userAnswers[currentExIndex][idx];
+        const status = checkedStatus[currentExIndex][idx]; // null, true, false
+        const isHintShown = hintOpen[currentExIndex][idx];
+
+        // Card border & background based on checked state
+        let cardStyle = 'bg-white/90 border-slate-200/80';
+        if (status === true) {
+          cardStyle = 'bg-emerald-50/85 border-emerald-300';
+        } else if (status === false) {
+          cardStyle = 'bg-rose-50/85 border-rose-300';
+        }
+
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-2xl border transition-all ${cardStyle}`;
+
+        // Build interactive gap HTML
+        let gapHtml = '';
+        if (ex.type === 'choice') {
+          const pills = item.options
+            .map((opt) => {
+              const isSelected = userVal === opt;
+              let pillClass =
+                'bg-slate-100 hover:bg-indigo-50 text-slate-700 border-slate-300';
+              if (isSelected) {
+                if (status === true) {
+                  pillClass = 'bg-emerald-600 text-white border-emerald-600 shadow-sm';
+                } else if (status === false) {
+                  pillClass = 'bg-rose-600 text-white border-rose-600 shadow-sm';
+                } else {
+                  pillClass = 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
+                }
+              }
+              return `
+                <button
+                  type="button"
+                  onclick="selectOption(${idx}, '${opt}')"
+                  class="px-3 py-1 rounded-xl border text-xs sm:text-sm font-bold transition-all active:scale-95 cursor-pointer ${pillClass}"
+                >
+                  ${opt}
+                </button>
+              `;
+            })
+            .join('');
+
+          gapHtml = `<span class="inline-flex flex-wrap items-center gap-1.5 mx-1 align-middle">${pills}</span>`;
+        } else {
+          // Input type
+          let inputBorder = 'border-slate-400 text-slate-900';
+          if (status === true) {
+            inputBorder = 'border-emerald-600 bg-emerald-100/60 text-emerald-900 font-bold';
+          } else if (status === false) {
+            inputBorder = 'border-rose-500 bg-rose-100/60 text-rose-900 font-bold';
+          }
+
+          gapHtml = `
+            <span class="inline-flex items-center gap-1.5 mx-1">
+              <input
+                type="text"
+                value="${escapeHtml(userVal)}"
+                oninput="updateInput(${idx}, this.value)"
+                placeholder="..."
+                autocomplete="off"
+                spellcheck="false"
+                class="gap-input w-32 sm:w-36 px-2.5 py-1 rounded-lg text-center text-sm sm:text-base font-semibold ${inputBorder}"
+              />
+              <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">
+                (${item.verb})
+              </span>
+            </span>
+          `;
+        }
+
+        // Status Icon if checked
+        let statusBadge = '';
+        if (status === true) {
+          statusBadge = `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">✓ Correct</span>`;
+        } else if (status === false) {
+          statusBadge = `<span class="inline-flex items-center gap-1 text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full">✗ Try again</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Sentence Text -->
+            <div class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+              <span class="inline-block w-6 text-xs font-extrabold text-slate-400">${idx + 1}.</span>
+              <span>${item.before}</span>
+              ${gapHtml}
+              <span>${item.after}</span>
+            </div>
+
+            <!-- Action Buttons: Hint & Show Answer -->
+            <div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
+              ${statusBadge}
+              <button
+                type="button"
+                onclick="toggleHint(${idx})"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1 ${
+                  isHintShown
+                    ? 'bg-amber-100 text-amber-800 border-amber-300'
+                    : 'bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 border-slate-200'
+                }"
+              >
+                <span>💡 Hint</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="showAnswer(${idx})"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 transition cursor-pointer"
+              >
+                Show Answer
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Hint Box -->
+          ${
+            isHintShown
+              ? `
+            <div class="hint-box mt-3 p-3 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900">
+              <div class="font-bold text-amber-800 mb-0.5">💡 Clue:</div>
+              <div>${item.hintEn}</div>
+              <div class="uk-text text-xs mt-1">${item.hintUk}</div>
+            </div>
+          `
+              : ''
+          }
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateExerciseFooter();
+    }
+
+    // ==================== USER INTERACTIONS ====================
+    function selectOption(itemIdx, value) {
+      playClickSound();
+      userAnswers[currentExIndex][itemIdx] = value;
+      // Clear previous check highlight on this specific item when modified
+      checkedStatus[currentExIndex][itemIdx] = null;
+      renderCurrentExercise();
+    }
+
+    function updateInput(itemIdx, value) {
+      userAnswers[currentExIndex][itemIdx] = value;
+      if (checkedStatus[currentExIndex][itemIdx] !== null) {
+        checkedStatus[currentExIndex][itemIdx] = null;
+      }
+    }
+
+    function toggleHint(itemIdx) {
+      playHintSound();
+      hintOpen[currentExIndex][itemIdx] = !hintOpen[currentExIndex][itemIdx];
+      renderCurrentExercise();
+    }
+
+    function showAnswer(itemIdx) {
+      playClickSound();
+      const correctAns = exercisesData[currentExIndex].items[itemIdx].answer;
+      userAnswers[currentExIndex][itemIdx] = correctAns;
+      checkedStatus[currentExIndex][itemIdx] = true;
+      renderCurrentExercise();
+      renderTabs();
+      updateTotalScore();
+    }
+
+    function checkCurrentExercise() {
+      const ex = exercisesData[currentExIndex];
+      let score = 0;
+
+      ex.items.forEach((item, idx) => {
+        const cleanedUser = userAnswers[currentExIndex][idx].trim().toLowerCase();
+        const cleanedCorrect = item.answer.trim().toLowerCase();
+        const isCorrect = cleanedUser === cleanedCorrect;
+        checkedStatus[currentExIndex][idx] = isCorrect;
+        if (isCorrect) score++;
+      });
+
+      if (score >= 7) {
+        playSuccessSound();
+      } else {
+        playClickSound();
+      }
+
+      renderCurrentExercise();
+      renderTabs();
+      updateTotalScore();
+    }
+
+    function resetCurrentExercise() {
+      playClickSound();
+      const len = exercisesData[currentExIndex].items.length;
+      userAnswers[currentExIndex] = Array(len).fill('');
+      checkedStatus[currentExIndex] = Array(len).fill(null);
+      hintOpen[currentExIndex] = Array(len).fill(false);
+
+      renderCurrentExercise();
+      renderTabs();
+      updateTotalScore();
+    }
+
+    function updateExerciseFooter() {
+      const statuses = checkedStatus[currentExIndex];
+      const hasAnyChecked = statuses.some((s) => s !== null);
+      const resultBox = document.getElementById('exerciseResultBox');
+      const scoreText = document.getElementById('exerciseScoreText');
+      const nextBtn = document.getElementById('nextExShortcut');
+
+      if (!hasAnyChecked) {
+        resultBox.classList.add('hidden');
+        return;
+      }
+
+      const correctCount = statuses.filter((s) => s === true).length;
+      resultBox.classList.remove(
+        'hidden',
+        'bg-emerald-50',
+        'border-emerald-200',
+        'text-emerald-800',
+        'bg-amber-50',
+        'border-amber-200',
+        'text-amber-800'
+      );
+
+      if (correctCount >= 8) {
+        resultBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        scoreText.textContent = `🎉 Score: ${correctCount} / 10 — Awesome!`;
+      } else {
+        resultBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        scoreText.textContent = `Score: ${correctCount} / 10 — Check the red items!`;
+      }
+
+      if (currentExIndex < exercisesData.length - 1) {
+        nextBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    function goToNextExercise() {
+      if (currentExIndex < exercisesData.length - 1) {
+        playClickSound();
+        currentExIndex++;
+        renderTabs();
+        renderCurrentExercise();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function updateTotalScore() {
+      let total = 0;
+      checkedStatus.forEach((exStatuses) => {
+        exStatuses.forEach((st) => {
+          if (st === true) total++;
+        });
+      });
+      document.getElementById('totalScoreDisplay').textContent = total;
+    }
+
+    function toggleTranslations() {
+      playClickSound();
+      translationsVisible = !translationsVisible;
+      document.body.classList.toggle('show-translations', translationsVisible);
+
+      const btn = document.getElementById('translateBtn');
+      const label = document.getElementById('translateBtnLabel');
+
+      if (translationsVisible) {
+        btn.classList.remove('bg-white/90', 'text-indigo-700');
+        btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        btn.querySelector('svg').classList.replace('text-indigo-600', 'text-white');
+        label.textContent = 'Hide UA';
+      } else {
+        btn.classList.add('bg-white/90', 'text-indigo-700');
+        btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+        btn.querySelector('svg').classList.replace('text-white', 'text-indigo-600');
+        label.textContent = 'Translate Hints (UA)';
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize App
+    renderTabs();
+    renderCurrentExercise();
+  </script>
+</body>
+</html>
